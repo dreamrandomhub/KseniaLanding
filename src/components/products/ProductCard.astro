@@ -1,0 +1,106 @@
+---
+// Product Card — Карточка продукта (Design v2: Paper & Ink)
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle: string;
+  audience: string;
+  pain: string;
+  bullets: string[];
+  format: string;
+  price: string;
+  ctaLabel: string;
+  ctaType: 'form' | 'telegram' | 'payment';
+  ctaTarget: string;
+  isFeatured?: boolean;
+}
+
+const { 
+  id, 
+  title, 
+  subtitle, 
+  audience, 
+  pain, 
+  bullets, 
+  format, 
+  price, 
+  ctaLabel, 
+  ctaTarget,
+  isFeatured = false 
+} = Astro.props;
+---
+
+<article 
+  id={`product-${id}`}
+  class={`paper-card flex flex-col h-full ${isFeatured ? 'border-t-4 border-t-[#b07d62]' : 'border-t-4 border-t-emerald-900/10'}`}
+>
+  <!-- Маркер "Избранное" или "База" -->
+  {isFeatured && (
+    <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#b07d62] text-white text-[10px] font-mono uppercase tracking-widest rounded-sm shadow-sm z-10">
+      Рекомендуемый формат
+    </div>
+  )}
+
+  <header class="mb-6">
+    <!-- Бейдж аудитории -->
+    <span class="inline-block mb-3 text-xs font-mono text-[#4d8080] uppercase tracking-wider border-b border-[#4d8080]/20 pb-1">
+      {subtitle}
+    </span>
+    
+    <!-- Заголовок -->
+    <h3 class="font-serif text-2xl mb-2 text-[#0f3d3d] leading-tight min-h-[3.5rem]">
+      {title}
+    </h3>
+    
+    <!-- Целевая аудитория (уточнение) -->
+    <p class="text-sm text-stone-500 italic font-serif">
+      {audience}
+    </p>
+  </header>
+  
+  <!-- "Боль" клиента -->
+  <div class="mb-6 p-4 bg-stone-50 border border-stone-100 italic text-sm text-[#1a5c5c] rounded-sm relative">
+    <span class="absolute -top-2 -left-1 text-2xl text-[#b07d62]/50 font-serif leading-none">“</span>
+    {pain}
+  </div>
+  
+  <!-- Список преимуществ -->
+  <ul class="flex-1 mb-8 space-y-3">
+    {bullets.map((bullet) => (
+      <li class="flex items-start gap-3 text-sm text-stone-700">
+        <!-- SVG Icon: Thin Check -->
+        <svg class="w-4 h-4 mt-0.5 text-[#b07d62] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
+        </svg>
+        <span>{bullet}</span>
+      </li>
+    ))}
+  </ul>
+  
+  <footer class="mt-auto border-t border-dashed border-stone-200 pt-6">
+    <!-- Формат и Цена -->
+    <div class="flex items-end justify-between mb-6">
+      <div class="text-xs text-stone-500 font-mono">
+        <span class="block text-xs uppercase tracking-wider text-stone-400 mb-1">Формат</span>
+        {format}
+      </div>
+      <div class="text-xl font-serif font-bold text-[#b07d62]">
+        {price}
+      </div>
+    </div>
+    
+    <!-- Кнопка -->
+    <a 
+      href={ctaTarget} 
+      class={`w-full text-center py-3 px-4 border transition-all duration-300 rounded-sm font-medium tracking-wide text-sm
+        ${isFeatured 
+          ? 'bg-[#0f3d3d] text-white border-[#0f3d3d] hover:bg-[#1a5c5c] shadow-lg hover:shadow-xl' 
+          : 'bg-transparent text-[#0f3d3d] border-[#0f3d3d]/30 hover:border-[#0f3d3d] hover:bg-[#0f3d3d]/5'
+        }`}
+    >
+      {ctaLabel}
+    </a>
+  </footer>
+
+</article>

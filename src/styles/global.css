@@ -1,0 +1,301 @@
+@import "tailwindcss";
+
+/* ============================================
+   AIcademia Design System 2.0
+   Концепция: «Ink & Intellect» (Тушь и Интеллект)
+   ============================================ */
+
+:root {
+  /* --- Цвета: Глубокие и Сложные --- */
+
+  /* Нефрит (Jade) — Основа */
+  --color-jade-dark: #0f3d3d;
+  /* Глубокая тушь */
+  --color-jade-primary: #1a5c5c;
+  /* Основной текст/элементы */
+  --color-jade-light: #4d8080;
+  /* Вторичный текст */
+
+  /* Медь (Antique Copper) — Акцент */
+  --color-copper-primary: #b07d62;
+  /* Спокойная медь */
+  --color-copper-glow: #e8d0c0;
+  /* Свечение */
+
+  /* Бумага (Rice Paper) */
+  --color-paper-bg: #f7f5f2;
+  /* Теплый, чуть серый (Wenzhou paper) */
+  --color-paper-card: #ffffff;
+  /* Чистый лист */
+
+  /* Тушь (Ink) */
+  --color-ink-black: #1f1f1f;
+  /* Не #000, а теплый черный */
+  --color-ink-wash: rgba(31, 31, 31, 0.03);
+  /* Размытая тушь */
+
+  /* --- Типографика --- */
+  --font-serif: 'Playfair Display', 'Merriweather', serif;
+  /* Заголовки: высокий контраст */
+  --font-sans: 'Inter', sans-serif;
+  /* Текст: чистота */
+  --font-mono: 'JetBrains Mono', monospace;
+  /* Техно */
+
+  /* --- Отступы (Ритм) --- */
+  --space-unit: 0.25rem;
+  /* 4px */
+  --space-xs: calc(var(--space-unit) * 2);
+  /* 8px */
+  --space-sm: calc(var(--space-unit) * 4);
+  /* 16px */
+  --space-md: calc(var(--space-unit) * 8);
+  /* 32px */
+  --space-lg: calc(var(--space-unit) * 16);
+  /* 64px */
+  --space-xl: calc(var(--space-unit) * 24);
+  /* 96px */
+  --space-xxl: calc(var(--space-unit) * 40);
+  /* 160px */
+
+  /* --- Анимации --- */
+  --ease-ink: cubic-bezier(0.25, 1, 0.5, 1);
+  /* Плавное "растекание" */
+}
+
+/* ===== База ===== */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper-bg);
+  color: var(--color-ink-black);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Текстура бумаги (Шум + Волокна) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url('/images/noise.png');
+  /* Убедитесь, что файл есть */
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 50;
+  mix-blend-mode: multiply;
+}
+
+/* ===== Типографика ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  /* Playfair любит вес */
+  color: var(--color-jade-dark);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(3rem, 5vw, 5.5rem);
+}
+
+/* Адаптивный огромный заголовок */
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+p {
+  color: var(--color-jade-primary);
+  font-weight: 300;
+  /* Тонкий Inter выглядит дороже */
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.15em;
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--color-jade-light);
+  opacity: 0.8;
+}
+
+/* ===== Компоненты ===== */
+
+/* Кнопка: "Печать" (Stamp) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  background-color: var(--color-jade-dark);
+  color: #fff;
+  border-radius: 2px;
+  /* Почти квадрат */
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s var(--ease-ink);
+  box-shadow: 0 4px 20px rgba(15, 61, 61, 0.2);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-copper-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-ink);
+  z-index: 0;
+}
+
+.btn-primary:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-primary span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Карточка: "Слои бумаги" */
+.paper-card {
+  background: var(--color-paper-card);
+  padding: var(--space-md);
+  position: relative;
+  border: 1px solid rgba(15, 61, 61, 0.05);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.01),
+    0 10px 15px -3px rgba(0, 0, 0, 0.01),
+    0 2px 20px rgba(15, 61, 61, 0.02);
+  /* Очень мягкая тень */
+  transition: transform 0.4s var(--ease-ink), box-shadow 0.4s var(--ease-ink);
+}
+
+.paper-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-paper-card);
+  border: 1px solid rgba(15, 61, 61, 0.03);
+  transform: rotate(0deg);
+  transition: transform 0.4s var(--ease-ink);
+}
+
+.paper-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgba(15, 61, 61, 0.08);
+}
+
+.paper-card:hover::before {
+  transform: rotate(2deg);
+  /* Эффект небрежно брошенного листа */
+}
+
+/* ===== Декор: Тушь и Пятна ===== */
+
+/* Акварельное пятно (генерируется CSS градиентом) */
+.ink-spot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  opacity: 0.4;
+  animation: breathe 10s infinite alternate ease-in-out;
+}
+
+.ink-spot.primary {
+  background: radial-gradient(circle, var(--color-jade-primary) 0%, transparent 70%);
+  width: 600px;
+  height: 600px;
+}
+
+.ink-spot.copper {
+  background: radial-gradient(circle, var(--color-copper-glow) 0%, transparent 70%);
+  width: 400px;
+  height: 400px;
+}
+
+/* ===== Анимации ===== */
+
+/* Проявление через размытие (Ink Reveal) */
+@keyframes blurIn {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.animate-blur-in {
+  animation: blurIn 1.2s var(--ease-ink) forwards;
+}
+
+/* "Дыхание" пятен */
+@keyframes breathe {
+  0% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: scale(1.1) translate(20px, -10px);
+    opacity: 0.5;
+  }
+}
+
+/* Задержки (Stagger) */
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+/* Утилиты контейнера */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section-padding {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}

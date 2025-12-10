@@ -1,0 +1,68 @@
+---
+/**
+ * InkScrollProgress - Эффект "мазка туши" при скролле (V3).
+ * Использует S-образную текстуру для живого эффекта и clip-path.
+ */
+---
+
+<!-- Контейнер эффекта туши -->
+<!-- Делаем его широким (w-16 / w-20), чтобы влезли изгибы -->
+<div 
+  id="ink-scroll-container" 
+  class="fixed top-0 left-0 bottom-0 w-32 md:w-48 z-[60] pointer-events-none opacity-0 transition-opacity duration-500 mix-blend-multiply"
+>
+  <!-- Текстура мазка -->
+  <div class="relative w-full h-full">
+    <img 
+      src="/images/ink_scroll_texture_v3.png" 
+      alt="" 
+      class="absolute top-0 left-0 w-full h-full object-fill opacity-95"
+      id="ink-texture"
+      style="clip-path: inset(0 0 100% 0); filter: contrast(1.2) brightness(1.1);"
+    />
+  </div>
+</div>
+
+<script>
+  function initInkScroll() {
+    const container = document.getElementById('ink-scroll-container');
+    const texture = document.getElementById('ink-texture');
+    
+    if (!container || !texture) return;
+    
+    let ticking = false;
+    
+    const updateProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      
+      if (docHeight <= 0) return;
+      
+      const progress = Math.min(scrollTop / docHeight, 1);
+      const percent = progress * 100;
+      const clipBottom = 100 - percent; 
+      
+      // Показываем контейнер
+      container.style.opacity = progress > 0.001 ? '1' : '0';
+      
+      // Раскрываем тушь
+      texture.style.clipPath = `inset(0 0 ${clipBottom}% 0)`;
+      
+      ticking = false;
+    };
+    
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(updateProgress);
+        ticking = true;
+      }
+    };
+    
+    window.addEventListener('scroll', onScroll, { passive: true });
+    
+    // Начальное состояние
+    updateProgress();
+  }
+  
+  document.addEventListener('astro:page-load', initInkScroll);
+</script>

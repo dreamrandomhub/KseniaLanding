@@ -1,0 +1,159 @@
+---
+// Footer компонент
+import { siteConfig } from '../../config/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <!-- Логотип и описание -->
+      <div class="footer__brand">
+        <span class="footer__logo">AIcademia</span>
+        <p class="footer__tagline">
+          Методология научного поиска в эпоху Гибридного Интеллекта
+        </p>
+      </div>
+      
+      <!-- Контакты -->
+      <div class="footer__section">
+        <h4 class="footer__title">Контакты</h4>
+        <ul class="footer__list">
+          <li>
+            <a href={`mailto:${siteConfig.contacts.email}`} class="footer__link">
+              {siteConfig.contacts.email}
+            </a>
+          </li>
+          <li>
+            <a href={siteConfig.contacts.telegram.channel} target="_blank" rel="noopener" class="footer__link">
+              Telegram-канал
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Юридическая информация -->
+      <div class="footer__section">
+        <h4 class="footer__title">Информация</h4>
+        <ul class="footer__list">
+          <li>
+            <a href="/legal/offer" class="footer__link">Оферта</a>
+          </li>
+          <li>
+            <a href="/legal/privacy" class="footer__link">Политика конфиденциальности</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Разделитель -->
+    <div class="divider"></div>
+    
+    <!-- Копирайт -->
+    <div class="footer__bottom">
+      <p class="footer__copyright">
+        © {currentYear} {siteConfig.author}. Все права защищены.
+      </p>
+      <p class="footer__legal">
+        {siteConfig.legal.type}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-rice-paper);
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-8);
+    margin-top: var(--space-24);
+  }
+  
+  .footer__grid {
+    display: grid;
+    gap: var(--space-8);
+  }
+  
+  @media (min-width: 768px) {
+    .footer__grid {
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: var(--space-12);
+    }
+  }
+  
+  .footer__brand {
+    max-width: 300px;
+  }
+  
+  .footer__logo {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--color-jade-deep);
+  }
+  
+  .footer__tagline {
+    font-size: var(--text-sm);
+    color: var(--color-graphite);
+    margin-top: var(--space-3);
+    margin-bottom: 0;
+  }
+  
+  .footer__section {
+    /* Секция контактов/ссылок */
+  }
+  
+  .footer__title {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-4);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .footer__list li {
+    margin-bottom: var(--space-2);
+  }
+  
+  .footer__link {
+    font-size: var(--text-sm);
+    color: var(--color-graphite);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--easing-default);
+  }
+  
+  .footer__link:hover {
+    color: var(--color-jade-deep);
+  }
+  
+  .footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    text-align: center;
+  }
+  
+  @media (min-width: 768px) {
+    .footer__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+  
+  .footer__copyright,
+  .footer__legal {
+    font-size: var(--text-sm);
+    color: var(--color-graphite);
+    margin: 0;
+  }
+</style>

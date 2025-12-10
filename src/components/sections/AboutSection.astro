@@ -1,0 +1,54 @@
+---
+// About Section — Об авторе
+---
+
+<section class="section-padding bg-white relative overflow-hidden" id="about">
+  <!-- Тонкая разделительная линия сверху -->
+  <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#b07d62]/30 to-transparent"></div>
+
+  <div class="container grid md:grid-cols-2 gap-12 items-center">
+    
+    <!-- Фото/Визуал -->
+    <div class="relative order-2 md:order-1">
+      <div class="relative aspect-[4/5] bg-stone-100 border border-stone-200 p-2 transform -rotate-1 shadow-lg">
+         <img 
+           src="/images/selfy.jpg" 
+           alt="Ксения Кожа — методолог научной деятельности, кандидат филологических наук"
+           class="w-full h-full object-cover"
+           loading="lazy"
+         />
+      </div>
+      <!-- Декор под фото -->
+      <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-[#0f3d3d]/5 rounded-full blur-2xl -z-10"></div>
+    </div>
+
+    <!-- Текст -->
+    <div class="order-1 md:order-2">
+      <h2 class="text-3xl md:text-4xl mb-6 text-[#0f3d3d]">
+        Ксения Кожа
+      </h2>
+      
+      <div class="space-y-4 mb-8">
+        <p class="text-xl italic text-stone-600 font-serif border-l-2 border-[#b07d62] pl-4">
+          «Я не IT-специалист, который учит ученых. Я ученый, который освоил IT, чтобы спасти науку от рутины».
+        </p>
+        
+        <p class="text-base text-stone-700 font-light leading-relaxed">
+          Кандидат филологических наук, научный сотрудник ИВ РАН. 
+          Специализируюсь на Синологии и Лингвистике. 
+          Внедряю <strong class="font-medium text-[#1a5c5c]">Data-driven research (FAIR/CLDF)</strong> и методологию LLM в академическую среду.
+        </p>
+      </div>
+
+      <!-- Компетенции (Теги) -->
+      <div class="flex flex-wrap gap-2">
+        {['Синология', 'Linguistics', 'RAG для науки', 'Constitutional Prompting'].map((tag) => (
+          <span class="px-3 py-1 bg-[#0f3d3d]/5 text-[#0f3d3d] text-xs font-mono border border-[#0f3d3d]/10 rounded-sm">
+            {tag}
+          </span>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>

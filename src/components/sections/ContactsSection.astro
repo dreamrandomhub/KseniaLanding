@@ -1,0 +1,51 @@
+---
+// Contacts Section — Контакты и Футер
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-[#f7f5f2] border-t border-stone-200 pt-16 pb-8" id="contacts">
+  <div class="container">
+    <div class="grid md:grid-cols-4 gap-12 mb-16 px-4">
+      
+      <!-- Бренд -->
+      <div class="col-span-1 md:col-span-2">
+        <h2 class="font-serif text-2xl text-[#0f3d3d] mb-4">AIcademia</h2>
+        <p class="text-stone-500 max-w-sm mb-6">
+          Академический консалтинг и внедрение искусственного интеллекта в научную деятельность.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="text-[#0f3d3d] hover:text-[#b07d62] transition-colors">Telegram</a>
+          <a href="#" class="text-[#0f3d3d] hover:text-[#b07d62] transition-colors">Email</a>
+        </div>
+      </div>
+
+      <!-- Навигация -->
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest text-[#1a5c5c] mb-6">Меню</h4>
+        <ul class="space-y-3 text-sm text-stone-600">
+          <li><a href="#about" class="hover:text-[#b07d62]">Об авторе</a></li>
+          <li><a href="#products" class="hover:text-[#b07d62]">Услуги</a></li>
+          <li><a href="#methodology" class="hover:text-[#b07d62]">Методология</a></li>
+        </ul>
+      </div>
+
+      <!-- Лигал -->
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest text-[#1a5c5c] mb-6">Документы</h4>
+        <ul class="space-y-3 text-sm text-stone-600">
+          <li><a href="/legal/offer" class="hover:text-[#b07d62]">Оферта</a></li>
+          <li><a href="/legal/privacy" class="hover:text-[#b07d62]">Конфиденциальность</a></li>
+          <li><a href="#" class="hover:text-[#b07d62]">Реквизиты</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Копирайт -->
+    <div class="border-t border-stone-200 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-stone-400 font-mono">
+      <p>&copy; {currentYear} Ksenia Kozha. All rights reserved.</p>
+      <p>Designed with <span class="text-[#b07d62]">Intelligence</span></p>
+    </div>
+  </div>
+</footer>

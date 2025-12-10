@@ -1,0 +1,55 @@
+---
+// Methodology Section — Почему это работает
+---
+
+<section class="section-padding relative" id="methodology">
+  <div class="container">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl md:text-4xl mb-6 text-[#0f3d3d]">
+        Научный подход к <span class="text-[#b07d62]">Нейросетям</span>
+      </h2>
+      <p class="text-lg text-stone-600">
+        Мы не используем "волшебные кнопки". Мы строим верифицируемые цепочки рассуждений (Chain-of-Thought) и подключаем надежные источники.
+      </p>
+    </div>
+
+    <!-- Схема Методологии -->
+    <div class="grid md:grid-cols-3 gap-8 relative">
+      <!-- Линия связи (Декор) -->
+      <div class="hidden md:block absolute top-12 left-0 right-0 h-px bg-stone-200 -z-10"></div>
+
+      <!-- Шаг 1 -->
+      <div class="bg-white p-8 border border-stone-100 shadow-sm relative group hover:-translate-y-1 transition-transform duration-300">
+        <div class="w-12 h-12 bg-[#0f3d3d] text-white flex items-center justify-center font-serif text-xl mb-6 shadow-md absolute -top-6 left-8">
+          I
+        </div>
+        <h3 class="text-xl font-serif text-[#1a5c5c] mb-3 mt-4">Контекст & RAG</h3>
+        <p class="text-sm text-stone-500">
+          Загружаем вашу библиографию и данные в векторную базу. Нейросеть работает только с вашими источниками, избегая галлюцинаций.
+        </p>
+      </div>
+
+      <!-- Шаг 2 -->
+      <div class="bg-white p-8 border border-stone-100 shadow-sm relative group hover:-translate-y-1 transition-transform duration-300 delay-100">
+        <div class="w-12 h-12 bg-white border border-[#0f3d3d] text-[#0f3d3d] flex items-center justify-center font-serif text-xl mb-6 shadow-md absolute -top-6 left-8">
+          II
+        </div>
+        <h3 class="text-xl font-serif text-[#1a5c5c] mb-3 mt-4">Промпт-Инжиниринг</h3>
+        <p class="text-sm text-stone-500">
+          Создаем сложные инструкции (Constitutional Prompting), которые заставляют модель "думать" как академический рецензент.
+        </p>
+      </div>
+
+      <!-- Шаг 3 -->
+      <div class="bg-white p-8 border border-stone-100 shadow-sm relative group hover:-translate-y-1 transition-transform duration-300 delay-200">
+        <div class="w-12 h-12 bg-[#b07d62] text-white flex items-center justify-center font-serif text-xl mb-6 shadow-md absolute -top-6 left-8">
+          III
+        </div>
+        <h3 class="text-xl font-serif text-[#1a5c5c] mb-3 mt-4">Верификация</h3>
+        <p class="text-sm text-stone-500">
+          Человек всегда в цикле (Human-in-the-loop). Вы получаете черновик, который требует лишь финальной экспертной правки.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

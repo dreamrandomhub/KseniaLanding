@@ -1,0 +1,98 @@
+---
+// Products Section — Продуктовая витрина
+import ProductCard from '../products/ProductCard.astro';
+
+const products = [
+  {
+    id: 'students',
+    title: 'Академическое письмо с AI',
+    subtitle: 'Студентам',
+    audience: 'Бакалавры, магистранты',
+    pain: 'База работы с LLM. Как сдать сессию честно, быстро и без "воды".',
+    bullets: [
+      'Видео-уроки по промпт-инжинирингу',
+      'Библиотека проверенных промптов',
+      'Чек-лист «Антиплагиат и Этика»',
+    ],
+    format: 'Самостоятельно (Запись)',
+    price: '2 990 ₽',
+    ctaLabel: 'Купить доступ',
+    ctaType: 'payment' as const,
+    ctaTarget: '#contacts',
+    isFeatured: false,
+  },
+  {
+    id: 'intensive',
+    title: 'AI-ассистент исследователя',
+    subtitle: 'Ученым',
+    audience: 'Аспиранты, докторанты, н.с.',
+    pain: 'Нужна статья Q1/Q2 или диссертация, но рутина съедает всё время.',
+    bullets: [
+      'Литобзор и анализ PDF за минуты',
+      'Структурирование гипотез без галлюцинаций',
+      'Оформление библиографии (SDE-SQL)',
+      'Работа с DeepSeek R1 и GPT-o1',
+    ],
+    format: '2 дня воркшопа (Zoom)',
+    price: '7 000 ₽',
+    ctaLabel: 'Записаться на интенсив',
+    ctaType: 'form' as const,
+    ctaTarget: '#intensive-form',
+    isFeatured: true, // Центральная
+  },
+  {
+    id: 'b2b',
+    title: 'Внедрение AI в научный отдел',
+    subtitle: 'Организациям',
+    audience: 'НИИ, Лаборатории, ВУЗы',
+    pain: 'Цифровая трансформация рабочих процессов научного коллектива.',
+    bullets: [
+      'Обучение сотрудников (корп. тренинг)',
+      'Разработка этического кодекса ИИ',
+      'Настройка локальных LLM (Privacy)',
+      'Ускорение грантовых заявок',
+    ],
+    format: 'Контракт / B2B',
+    price: 'от 50k ₽',
+    ctaLabel: 'Обсудить внедрение',
+    ctaType: 'telegram' as const,
+    ctaTarget: '#contacts',
+    isFeatured: false,
+  },
+];
+
+// Десктоп: Центральный (Акцентный) посередине
+const orderedProducts = [products[0], products[1], products[2]];
+---
+
+<section class="section-padding relative" id="products">
+  <!-- Фоновый декор (еле заметный иероглиф или пятно) -->
+  <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 opacity-5 pointer-events-none select-none overflow-hidden">
+     <span class="text-[20rem] font-serif text-[#0f3d3d] leading-none">道</span>
+  </div>
+
+  <div class="container relative z-10">
+    <!-- Заголовок секции -->
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <div class="flex items-center justify-center gap-4 mb-4 opacity-70">
+         <div class="h-px w-8 bg-[#b07d62]"></div>
+         <span class="text-xs font-mono uppercase tracking-widest text-[#0f3d3d]">Варианты работы</span>
+         <div class="h-px w-8 bg-[#b07d62]"></div>
+      </div>
+      
+      <h2 class="mb-6 text-4xl md:text-5xl text-[#0f3d3d]">
+        От «Базы» до <span class="italic text-[#b07d62]">Трансформации</span>
+      </h2>
+      
+          </div>
+    
+    <!-- Сетка -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+      {orderedProducts.map((product) => (
+        <div class={product.isFeatured ? 'lg:-mt-8' : ''}>
+           <ProductCard {...product} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

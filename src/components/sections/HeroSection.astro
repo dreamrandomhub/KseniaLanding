@@ -1,0 +1,106 @@
+---
+// Hero Section — Первый экран
+// Стиль: "Academic Sinology" (Тушь, Смыслы, Воздух)
+---
+
+<section class="hero relative overflow-hidden min-h-screen flex items-center" id="hero">
+  
+  <!-- Фоновые Элементы (Тушь и Свет) -->
+  <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+    <!-- Основное нефритовое пятно (слева-сверху) -->
+    <div class="ink-spot primary" style="top: -10%; left: -5%;"></div>
+    <!-- Медное свечение (справа-снизу) -->
+    <div class="ink-spot copper" style="bottom: 10%; right: 10%;"></div>
+  </div>
+
+  <div class="container relative z-10 grid lg:grid-cols-12 gap-8 items-center h-full">
+    
+    <!-- Левая колонка: Вертикальный ритм (Декор) -->
+    <div class="hidden lg:flex flex-col items-center justify-center h-[60vh] lg:col-span-1 border-r border-stone-200/50 pr-8 opacity-60">
+      <div class="vertical-text tracking-widest text-xs h-full flex items-center gap-8">
+        <span>Научная методология</span>
+        <span class="w-[1px] h-32 bg-stone-300 block"></span>
+        <span>Est. 2025</span>
+      </div>
+    </div>
+
+    <!-- Центральная часть: Контент -->
+    <div class="col-span-12 lg:col-span-7 pt-20 lg:pt-0">
+      
+      <!-- Надзаголовок ("Печать") -->
+      <div class="inline-block mb-6 animate-blur-in">
+        <span class="px-3 py-1 border border-emerald-900/20 rounded-full text-xs font-mono uppercase tracking-wider text-emerald-900 bg-emerald-50/50 backdrop-blur-sm">
+          AI &bull; Science &bull; Ethics
+        </span>
+      </div>
+
+      <!-- Главный Заголовок -->
+      <h1 class="hero__title mb-8 animate-blur-in delay-100">
+        Методология <br/>
+        <span class="italic font-normal text-emerald-800/80">научного поиска</span> <br/>
+        в эпоху <span class="bg-gradient-to-r from-emerald-900 to-teal-700 bg-clip-text text-transparent">Гибридного Интеллекта</span>
+      </h1>
+      
+      <!-- Лид-абзац -->
+      <p class="text-lg lg:text-xl max-w-xl mb-12 leading-relaxed text-stone-600 animate-blur-in delay-200 border-l-2 border-[#b07d62] pl-6">
+        Помогаю исследователям внедрять AI-инструменты для кратного роста продуктивности. 
+        <br/><span class="font-medium text-emerald-900">Этично. Безопасно. Профессионально.</span>
+      </p>
+      
+      <!-- Действия -->
+      <div class="flex flex-col sm:flex-row gap-6 animate-blur-in delay-300">
+        <a href="#products" class="btn-primary group">
+          <span>Выбрать формат</span>
+          <!-- Стрелка -->
+          <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+        </a>
+        
+        <a href="#about" class="flex items-center gap-2 px-6 py-4 text-emerald-900 hover:text-emerald-700 transition-colors font-medium border-b border-transparent hover:border-emerald-900/30">
+          <span>Философия метода</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Правая колонка: Визуал (Пейзаж Смыслов) -->
+    <div class="col-span-12 lg:col-span-4 relative lg:h-[70vh] flex items-center justify-center animate-blur-in delay-500">
+      
+      <!-- Основной Арт -->
+      <div class="relative w-full aspect-[4/5] max-w-sm rounded-sm overflow-hidden shadow-2xl group">
+        <!-- Изображение -->
+        <div class="absolute inset-0 bg-stone-200">
+          <img 
+            src="/images/hero_ink_landscape.png" 
+            alt="AIcademia Vision" 
+            class="w-full h-full object-cover opacity-90 transition-transform duration-[2s] scale-100 group-hover:scale-105"
+          />
+        </div>
+        
+        <!-- Оверлей (Туман) -->
+        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#f7f5f2] to-transparent"></div>
+        
+        <!-- Цитата поверх пейзажа -->
+        <div class="absolute bottom-8 left-0 right-0 text-center px-6">
+           <p class="font-serif italic text-xl text-[#0f3d3d] mb-2 drop-shadow-sm">«Знание — это путь»</p>
+           
+           <!-- Декоративная печать Мастера (Hanko) -->
+           <div class="w-12 h-12 mx-auto mt-6 rotate-3 opacity-90">
+             <img src="/images/kk_seal.png" alt="KK Seal" class="w-full h-full object-contain mix-blend-multiply" />
+           </div>
+        </div>
+      </div>
+      
+      <!-- "Парящие" элементы (Слои) -->
+      <div class="absolute -z-10 top-10 -right-4 w-full h-full border border-[#b07d62]/30 rounded-sm"></div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Доп. стили для типографики, если нужны специфические кернинги */
+  .hero__title {
+    font-feature-settings: "salt", "ss01";
+  }
+</style>

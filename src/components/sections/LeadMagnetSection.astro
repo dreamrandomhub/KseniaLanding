@@ -1,0 +1,61 @@
+---
+// Lead Magnet Section — Сбор базы
+import { siteConfig } from '../../config/site';
+---
+
+<section class="section-padding bg-[#0f3d3d] text-white relative overflow-hidden" id="leadmagnet">
+  <!-- Декор фона (паттерн) -->
+  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+  <div class="container relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      
+      <!-- Текст -->
+      <div>
+        <span class="inline-block py-1 px-3 border border-white/20 rounded-full text-xs font-mono uppercase tracking-widest mb-6">
+          Free Resource
+        </span>
+        <h2 class="text-3xl md:text-5xl text-white mb-6">
+          10 Заповедей этичного использования AI
+        </h2>
+        <p class="text-lg text-emerald-100/80 mb-8 max-w-md font-light">
+          Скачайте методичку, чтобы цитировать нейросети правильно и не попасть под санкции антиплагиата.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4">
+           <a 
+             href={siteConfig.contacts.telegram.channel} 
+             target="_blank"
+             class="px-6 py-3 bg-[#b07d62] hover:bg-[#c28e6e] text-white font-medium rounded-sm transition-colors text-center shadow-lg shadow-black/20"
+           >
+             Скачать в Telegram
+           </a>
+           <span class="text-emerald-100/40 text-sm py-3 text-center sm:text-left">
+             *PDF придет в приветственном сообщении
+           </span>
+        </div>
+      </div>
+
+      <!-- Визуал (Лист бумаги) -->
+      <div class="relative flex justify-center">
+        <div class="relative w-64 aspect-[3/4] bg-white text-[#0f3d3d] p-8 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
+           <div class="border-b-2 border-[#0f3d3d] mb-4 pb-2">
+             <span class="font-serif text-3xl font-bold">I.</span>
+           </div>
+           <p class="font-serif text-lg leading-snug mb-4">
+             Не выдавай сгенерированный текст за свой собственный.
+           </p>
+           <div class="h-1 w-12 bg-[#b07d62] mb-8"></div>
+           <p class="font-mono text-[10px] uppercase text-stone-400">
+             AIcademia Ethics Code
+             <br/>Page 01
+           </p>
+           
+           <!-- "Скрепка" декоративная -->
+           <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-4 h-12 bg-stone-300 rounded-full opacity-50"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
